@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Tires Work Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Tires Automotive Centre</h1>
+        <form id="workOrderForm">
+            <section>
+                <h2>Customer Information</h2>
+                <label>Name: <input type="text" name="customerName"></label>
+                <label>Phone: <input type="text" name="customerPhone"></label>
+                <label>Email: <input type="email" name="customerEmail"></label>
+            </section>
+
+            <section>
+                <h2>Vehicle Information</h2>
+                <label>Year/Make/Model: <input type="text" name="vehicle"></label>
+                <label>Plate #: <input type="text" name="plate"></label>
+                <label>KM: <input type="text" name="km"></label>
+            </section>
+
+            <section id="servicesSection">
+                <h2>Services</h2>
+                <table id="servicesTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Cost ($)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" name="serviceDesc[]"></td>
+                            <td><input type="number" name="serviceCost[]" class="cost" step="0.01"></td>
+                            <td><button type="button" class="removeService">Remove</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="addService">Add Service</button>
+            </section>
+
+            <section id="totals">
+                <p>Subtotal: $<span id="subtotal">0.00</span></p>
+                <p>HST (13%): $<span id="hst">0.00</span></p>
+                <p><strong>Total: $<span id="total">0.00</span></strong></p>
+            </section>
+
+            <section>
+                <h2>Disclaimer & Acknowledgment</h2>
+                <p>I acknowledge that the work described above has been completed to my satisfaction. I understand the charges and agree to pay the total as stated.</p>
+            </section>
+
+            <section>
+                <h2>Signature</h2>
+                <canvas id="signature-pad" width="400" height="150"></canvas><br>
+                <button type="button" id="clearSignature">Clear</button>
+                <button type="button" id="saveSignature">Save</button>
+            </section>
+
+            <section class="actions">
+                <button type="button" onclick="window.print()">Print</button>
+                <button type="button" id="downloadBtn">Save/Download</button>
+            </section>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
